@@ -1,0 +1,124 @@
+/* CTA zone — stronger accent glow */
+.contact {
+  position: relative;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(124, 106, 255, 0.12) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact__subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--space-xl);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-3xl);
+}
+
+.contact__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  color: var(--text);
+  transition: border-color var(--duration) var(--ease-out),
+              box-shadow var(--duration) var(--ease-out),
+              transform var(--duration) var(--ease-out);
+}
+
+.contact__card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+  color: var(--text-heading);
+}
+
+.contact__card-icon {
+  color: var(--accent-light);
+  margin-bottom: var(--space-2xs);
+  transition: color var(--duration) var(--ease-out);
+}
+
+.contact__card:hover .contact__card-icon {
+  color: var(--accent);
+}
+
+.contact__card-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.contact__card-value {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.contact__footer {
+  text-align: center;
+  padding: var(--space-xl) 0 0;
+}
+
+.contact__footer p {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.contact__footer-note {
+  font-size: var(--text-sm) !important;
+  margin-top: var(--space-xs);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__card {
+    flex-direction: row;
+    text-align: left;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .contact__card-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .contact__card-label {
+    display: none;
+  }
+}
